@@ -1,155 +1,149 @@
 {
-  "theme_archetype": "ARCHETYPE 5: LUXURY & ARCHETYPE 4: SWISS HIGH-CONTRAST (Hybrid)",
-  "vibe": "Cinematic, Editorial, Dark Mode Masterpiece, Mysterious, Tactile Maximalism",
+  "project_name": "Premium Personal Portfolio Audit & Upgrade",
+  "theme": "dark",
+  "archetype": "LUXURY_CINEMATIC",
   "typography": {
-    "headings": {
-      "family": "Playfair Display, serif",
-      "weights": ["400", "700", "900"],
-      "usage_rules": "Use tracking-tighter for massive impact. Use italic for specific keywords (e.g., 'Creative' in a sentence). Do NOT use Inter or standard sans for headings."
+    "families": {
+      "heading": "Playfair Display, serif",
+      "body": "Outfit, sans-serif"
     },
-    "body": {
-      "family": "Outfit, sans-serif",
-      "weights": ["300", "400", "500"],
-      "usage_rules": "Clean, readable, geometric. Use tracking-wide for uppercase labels."
+    "hierarchy": {
+      "h1_hero": "text-[12vw] md:text-[10vw] leading-[0.9] tracking-tighter font-black font-serif uppercase",
+      "h2_section": "text-5xl md:text-7xl leading-tight tracking-tighter font-medium font-serif",
+      "h3_card": "text-2xl md:text-3xl leading-snug tracking-tight font-serif",
+      "body_large": "text-lg md:text-xl leading-relaxed tracking-wide font-light font-sans text-white/70",
+      "body_base": "text-base leading-relaxed font-light font-sans text-white/60",
+      "overline": "text-xs md:text-sm uppercase tracking-[0.3em] font-medium font-sans text-white/50"
     },
-    "sizes": {
-      "h1": "text-5xl md:text-7xl lg:text-[7vw] leading-none tracking-tighter",
-      "h2": "text-4xl md:text-5xl lg:text-6xl tracking-tight",
-      "h3": "text-2xl md:text-3xl",
-      "body": "text-base md:text-lg leading-relaxed text-neutral-400",
-      "labels": "text-xs md:text-sm uppercase tracking-[0.2em] text-neutral-500"
-    }
+    "rules": [
+      "Headings strictly use Playfair Display with extremely tight tracking.",
+      "Never center-align large bodies of text. Default to left-alignment to create an editorial grid feel.",
+      "Overlines must be fully uppercase with massive letter spacing (tracking-[0.3em])."
+    ]
   },
   "colors": {
-    "background": "#030303",
-    "surface": "#0A0A0A",
-    "surface_glass": "rgba(255, 255, 255, 0.03)",
-    "border": "rgba(255, 255, 255, 0.08)",
-    "text_primary": "#FFFFFF",
-    "text_secondary": "#A3A3A3",
-    "accent": "#FFFFFF",
-    "rules": "Strict monochrome palette. Depth is created via opacity (white/5 to white/100) and blur, rather than colors. Avoid full-screen gradients. Use pure high-contrast black/white elements to guide focus."
+    "background": {
+      "primary": "#030303",
+      "secondary": "#0A0A0A",
+      "surface": "rgba(255, 255, 255, 0.03)"
+    },
+    "text": {
+      "primary": "#FAFAFA",
+      "secondary": "#A1A1AA",
+      "muted": "#52525B"
+    },
+    "borders": {
+      "subtle": "rgba(255, 255, 255, 0.1)",
+      "focus": "rgba(255, 255, 255, 0.3)"
+    },
+    "rules": [
+      "Strict monochrome palette. Depth is achieved entirely through opacity layers (white/5, white/10) and blurs, not lighter grays.",
+      "Never use pure black #000000 for backgrounds; use #030303 to allow deep shadows to exist.",
+      "Text should never be pure white #FFFFFF for large blocks; use #FAFAFA or white/90 to reduce eye strain."
+    ]
   },
-  "visual_enhancers": {
-    "glassmorphism": "High-end crystal glass: `bg-black/40 backdrop-blur-2xl border border-white/10`. Use for sticky nav, project cards, and floating elements.",
-    "borders": "1px delicate inner stroke (`border-white/10`) to separate surfaces from the deep black background.",
-    "shadows": "Ambient glow: `shadow-[0_0_40px_rgba(255,255,255,0.05)]` for hovered items.",
-    "gradients": "Do NOT use full-screen color gradients. If needed, use radial masks `bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-background to-background`."
-  },
-  "grids_and_layouts": {
-    "global_spacing": "Generous. Sections should have `py-24 md:py-32`. Elements inside sections should use `gap-8` to `gap-16`.",
-    "hero_layout": "Center-aligned, full viewport height (`min-h-[90vh]`). Massive typography anchored by the portrait image slightly off-center or overlapping.",
-    "bento_grid": "For 'Skills' and 'Services'. Use a 12-column CSS grid. Combine spans (e.g., `col-span-12 md:col-span-8`, `md:col-span-4`) to create asymmetric 'Tetris' tension.",
-    "project_grid": "Vertical list or alternating 2-column grid. Images must be large, high-resolution, max height 80vh on mobile."
-  },
-  "motion_and_interactions": {
-    "smooth_scroll": "MANDATORY. Install and use `@studio-freight/react-lenis` for premium momentum scrolling.",
-    "page_load": "Staggered fade-up (`translate-y-10` to `translate-y-0` with opacity) for hero elements using `framer-motion`.",
-    "hover_effects": "Project cards: Image scales up slightly (`scale-105`) within hidden overflow container. Text reveals or shifts right (`translate-x-2`).",
-    "micro_interactions": "Magnetic buttons for primary CTAs. Optional: glowing custom cursor.",
-    "parallax": "Use framer-motion `useScroll` and `useTransform` to make background elements move at a different speed than the foreground."
-  },
-  "media_and_images": {
-    "hero_portrait": {
-      "url": "https://images.pexels.com/photos/9369471/pexels-photo-9369471.jpeg",
-      "description": "Cinematic portrait with light trails for Boopathy M."
+  "layouts": {
+    "spacing_scale": {
+      "section_padding": "py-24 md:py-40",
+      "container_gap": "gap-12 md:gap-24",
+      "card_padding": "p-8 md:p-12"
     },
-    "project_1": {
-      "url": "https://images.unsplash.com/photo-1695634183934-eeb0e7688f6d",
-      "description": "Minimalist graphic design poster in marble setting (Branding Project)."
+    "grids": {
+      "bento_asymmetric": "grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8",
+      "gallery_masonry": "columns-1 md:columns-2 gap-8 space-y-8"
     },
-    "project_2": {
-      "url": "https://images.unsplash.com/photo-1557264322-b44d383a2906",
-      "description": "Abstract pink/green AI Visual Art (AI Generation Project)."
-    },
-    "project_3": {
-      "url": "https://images.unsplash.com/photo-1561344640-2453889cde5b",
-      "description": "Neon noir architectural photography (Motion / Video Project)."
-    },
-    "project_4": {
-      "url": "https://images.unsplash.com/photo-1654198340681-a2e0fc449f1b",
-      "description": "Black background with pink/blue swirl (Creative Direction)."
-    },
-    "texture_bg": {
-      "url": "https://images.unsplash.com/photo-1556139930-c23fa4a4f934",
-      "description": "Black and brown abstract painting for subtle section backgrounds."
-    },
-    "usage_rules": "Never use images without `bg-black/30` overlay if text is placed on top. Use `object-cover` to prevent distortion. Add a grayscale filter to default state on grids, revealing full color on hover."
-  },
-  "components": [
-    {
-      "name": "Navbar",
-      "path": "/app/frontend/src/components/Navbar.js",
-      "rules": "Fixed top, `z-50`, Crystal Glass surface `bg-black/40 backdrop-blur-xl border-b border-white/10`. Links: Home, Projects, Services, Experience, Contact. Mobile: Full-screen overlay menu."
-    },
-    {
-      "name": "HeroSection",
-      "path": "/app/frontend/src/components/HeroSection.js",
-      "rules": "Massive text 'BOOPATHY M.', subtitle 'Multidisciplinary Designer'. Mix serif (italic) and sans-serif fonts. Interactive CTA 'View Work'. Use parallax on the background elements."
-    },
-    {
-      "name": "AboutSection",
-      "path": "/app/frontend/src/components/AboutSection.js",
-      "rules": "Split layout. Left sticky heading. Right side text about Graphic Design, Motion, and AI."
-    },
-    {
-      "name": "ServicesSkills",
-      "path": "/app/frontend/src/components/ServicesSkills.js",
-      "rules": "Bento grid with `border-white/10`. Hovering a card illuminates its border. Mention AI tools (Midjourney, Runway, Kling AI) and Adobe CC."
-    },
-    {
-      "name": "FeaturedProjects",
-      "path": "/app/frontend/src/components/FeaturedProjects.js",
-      "rules": "Large case study cards. Use provided image URLs. On hover, image scales and text shifts. Categorical indicators (Design, Motion, AI)."
-    },
-    {
-      "name": "ContactSection",
-      "path": "/app/frontend/src/components/ContactSection.js",
-      "rules": "Cinematic form. Input fields must be bottom borders only (`border-b border-white/20`) with no background (`bg-transparent`). Focus state: `border-white`. Submit to FastAPI."
-    },
-    {
-      "name": "Footer",
-      "path": "/app/frontend/src/components/Footer.js",
-      "rules": "Massive 'LET'S TALK' text (clamp 10vw). Social links (LinkedIn, Behance, etc.). Minimal copyright text."
+    "surfaces": {
+      "glassmorphism_nav": "backdrop-blur-2xl bg-[#030303]/60 border-b border-white/10",
+      "card_subtle": "bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-white/10 transition-colors duration-500 rounded-2xl"
     }
-  ],
+  },
+  "motion": {
+    "framer_patterns": {
+      "stagger_reveal": {
+        "container": "variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } }}",
+        "item": "variants={{ hidden: { y: 40, opacity: 0, filter: 'blur(10px)' }, show: { y: 0, opacity: 1, filter: 'blur(0px)', transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }}"
+      },
+      "magnetic_button": "Use a custom wrapper component that tracks mouse position relative to the button bounds and applies a subtle x/y transform (max 15px) via useMotionValue and useSpring.",
+      "parallax_image": "Use useScroll and useTransform to map scroll Y progress to a subtle scale (1 to 1.1) and y-offset (-5% to 5%) on the image container.",
+      "text_mask_reveal": "Wrap characters/words in overflow-hidden spans. Animate the inner element from y: '100%' to y: '0%' with a spring transition."
+    },
+    "micro_interactions": {
+      "hover_image_zoom": "overflow-hidden group-hover:scale-105 transition-transform duration-[1.5s] ease-out",
+      "link_underline": "relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-bottom-right after:scale-x-0 hover:after:origin-bottom-left hover:after:scale-x-100 after:transition-transform after:ease-[cubic-bezier(0.65_0.05_0.36_1)] after:duration-500 after:bg-white"
+    }
+  },
   "accessibility": {
-    "contrast": "Ensure off-white text against pure black meets APCA/WCAG standards. Use `aria-label` for icon buttons.",
-    "motion": "Respect `prefers-reduced-motion`. Don't rely on motion alone for meaning.",
-    "testing": "All interactive elements MUST have `data-testid` (e.g., `data-testid='contact-submit-button'`, `data-testid='project-card'`)."
+    "rules": [
+      "Add 'focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:outline-none' to all interactive elements.",
+      "Ensure semantic HTML: use <main>, <section>, <article>, <nav>.",
+      "Respect prefers-reduced-motion via Framer Motion's useReducedMotion hook or CSS '@media (prefers-reduced-motion)'.",
+      "Apply 'aria-hidden=\"true\"' to decorative spans, noise overlays, and custom cursors."
+    ],
+    "testing": "All interactive and key informational elements MUST include a 'data-testid' attribute (e.g., data-testid='hero-cta', data-testid='project-card')."
   },
-  "3d_and_libraries": [
-    {
-      "name": "framer-motion",
-      "command": "yarn add framer-motion",
-      "usage": "Core animation engine for reveals, hover states, and parallax."
+  "section_upgrades": {
+    "HeroSection": {
+      "file": "/app/frontend/src/components/HeroSection.jsx",
+      "vision": "Cinematic Typography Reveal with Noise Texture.",
+      "instructions": [
+        "Replace standard centered text with a massive, screen-filling typography composition aligned to the grid.",
+        "Implement Framer Motion text-masking (words rising from an invisible baseline).",
+        "Add a fixed 'noise' background overlay (pointer-events-none opacity-[0.03] mix-blend-screen) spanning the entire viewport.",
+        "Add a subtle scroll indicator (e.g., a 1px vertical line that scales down) instead of a bouncing arrow."
+      ]
     },
-    {
-      "name": "lucide-react",
-      "command": "yarn add lucide-react",
-      "usage": "Minimalist icons for UI elements."
+    "ProjectsSection": {
+      "file": "/app/frontend/src/components/ProjectsSection.jsx",
+      "vision": "High-End Editorial Gallery.",
+      "instructions": [
+        "Discard standard 2-column equal grids. Use an asymmetric layout where row 1 is full-width, row 2 is split 40/60, row 3 is 60/40.",
+        "Hover effects on cards must be dramatic: The image scales up slowly, the container stays fixed, and a custom cursor ('View Project' text inside a circle) appears when hovering the card.",
+        "Desaturate images slightly by default (grayscale-50), return to full color on hover.",
+        "Category filters should be subtle overline text links that use the 'link_underline' motion pattern."
+      ]
     },
-    {
-      "name": "react-fast-marquee",
-      "command": "yarn add react-fast-marquee",
-      "usage": "For continuous scrolling of Tools & Technologies (Adobe, Figma, Midjourney, etc.)."
+    "AboutSection": {
+      "file": "/app/frontend/src/components/AboutSection.jsx",
+      "vision": "Magazine Interview Spread.",
+      "instructions": [
+        "Place the workspace image on the left, sticking via 'sticky top-24' while the bio paragraphs scroll on the right.",
+        "Add an 'optical clarity' glass effect to the stats overlaying the image.",
+        "Use drop-caps or a massive quote mark for the first paragraph."
+      ]
     },
-    {
-      "name": "@studio-freight/react-lenis",
-      "command": "yarn add @studio-freight/react-lenis",
-      "usage": "For momentum smooth scrolling. Wrap the app or layout in `<ReactLenis root>`."
+    "Skills_and_Services": {
+      "files": ["/app/frontend/src/components/SkillsSection.jsx", "/app/frontend/src/components/ServicesSection.jsx"],
+      "vision": "Technical Bento Protocol.",
+      "instructions": [
+        "Use extreme border subtlety: 'border border-white/5' with an inner glow on hover.",
+        "Instead of simple cards, build a bento grid where some cards span 2 columns and some are squares.",
+        "Inject 'The Tracing Beam' or a glowing radial gradient that follows the user's mouse within the card boundary (CSS mask-image + mouse coords)."
+      ]
+    },
+    "Footer": {
+      "file": "/app/frontend/src/components/Footer.jsx",
+      "vision": "The Final Impression.",
+      "instructions": [
+        "The CTA text 'Let's Talk' must be gigantic ('text-[15vw]') filling the entire width of the container.",
+        "Add a magnetic hover effect to this massive text.",
+        "Place social links in a tight, minimal row at the very bottom with overline typography."
+      ]
+    },
+    "Navbar": {
+      "file": "/app/frontend/src/components/Navbar.jsx",
+      "instructions": [
+        "Ensure backdrop-blur is at least 16px. Background must be 'bg-[#030303]/60'—NEVER fully transparent to avoid unreadable text when overlapping images.",
+        "Menu items should have a staggered fade-down animation on mount."
+      ]
     }
-  ],
-  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
-    "You MUST import Google Fonts (`Playfair Display` and `Outfit`) in index.css using `@import`.",
-    "Apply `font-serif` to `Playfair Display` and `font-sans` to `Outfit` in Tailwind config.",
-    "You MUST use pure black (`#000000` or `#050505`) for the app body background (`@apply bg-black text-white` in base css).",
-    "NO generic colored buttons. CTAs must be stark white (`bg-white text-black hover:bg-neutral-200`) or glass (`bg-white/10 text-white border border-white/20 hover:bg-white/20`).",
-    "Do NOT apply `transition: all` to any element. Animate specific properties (e.g., `transition-colors`, `transition-transform`).",
-    "Build out the complete page structure in `App.js` or standard page components. The layout should flow seamlessly as a single-page scrolling portfolio.",
-    "For the Contact form, ensure it POSTs to the FastAPI backend (e.g., `fetch('/api/contact', { method: 'POST' })`). Mock the success state if backend isn't ready.",
-    "Replace generic image placeholders with the provided rich image URLs.",
-    "Always add `data-testid` attributes to interactive elements and sections.",
-    "Ensure generous padding (`py-24` or `py-32`) between main sections for pacing."
+  },
+  "universal_guidelines": [
+    "NEVER use fully transparent backgrounds on elements that float over content.",
+    "Do not center-align everything; embrace asymmetry and tension.",
+    "Avoid 'Inter' or generic sans-serif for headings. Stick to Playfair Display.",
+    "Apply 'data-testid' to every button, link, and major section.",
+    "Transition everything (except transforms) using exact properties, never 'transition: all'.",
+    "Preserve existing content and copy perfectly. Just wrap it in premium styling.",
+    "If an element looks 'boring', increase its padding by 2x and tighten its typography tracking."
   ]
 }
