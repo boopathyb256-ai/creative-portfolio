@@ -1,5 +1,6 @@
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
+import NoiseOverlay from "@/components/NoiseOverlay";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -15,7 +16,8 @@ import "@/App.css";
 function App() {
   return (
     <SmoothScroll>
-      <div className="App bg-black">
+      <div className="App bg-[#030303]">
+        <NoiseOverlay />
         <CustomCursor />
         <Navbar />
         <main>

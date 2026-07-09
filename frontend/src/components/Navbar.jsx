@@ -39,43 +39,48 @@ const Navbar = () => {
     <>
       <header
         data-testid="navbar"
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
           scrolled
-            ? "bg-black/40 backdrop-blur-2xl border-b border-white/10"
-            : "bg-transparent border-b border-transparent"
+            ? "border-white/10 bg-[#030303]/70 backdrop-blur-2xl"
+            : "border-white/5 bg-[#030303]/40 backdrop-blur-xl"
         }`}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
           <button
             data-testid="nav-logo-button"
             onClick={() => handleNavClick("#home")}
-            className="font-serif text-lg tracking-tight text-white"
+            className="font-serif text-lg tracking-tight text-[#FAFAFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
           >
-            Boopathy<span className="italic text-neutral-400">.</span>
+            Boopathy<span className="italic text-white/50">.</span>
           </button>
 
           <ul className="hidden items-center gap-8 lg:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+            {NAV_LINKS.map((link, i) => (
+              <motion.li
+                key={link.href}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+              >
                 <button
                   data-testid={`nav-link-${link.label.toLowerCase()}`}
                   onClick={() => handleNavClick(link.href)}
-                  className={`text-xs uppercase tracking-[0.2em] transition-colors duration-200 ${
+                  className={`relative text-xs uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                     active === link.href
-                      ? "text-white"
-                      : "text-neutral-500 hover:text-white"
+                      ? "text-[#FAFAFA]"
+                      : "text-white/40 hover:text-white"
                   }`}
                 >
                   {link.label}
                 </button>
-              </li>
+              </motion.li>
             ))}
           </ul>
 
           <button
             data-testid="nav-cta-button"
             onClick={() => handleNavClick("#contact")}
-            className="hidden rounded-full bg-white px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-black transition-colors duration-200 hover:bg-neutral-200 lg:inline-block"
+            className="hidden rounded-full bg-white px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-black transition-colors duration-300 hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 lg:inline-block"
           >
             Let's Talk
           </button>
@@ -83,7 +88,7 @@ const Navbar = () => {
           <button
             data-testid="nav-mobile-toggle"
             onClick={() => setOpen(!open)}
-            className="text-white lg:hidden"
+            className="text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 lg:hidden"
             aria-label="Toggle menu"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
@@ -97,7 +102,7 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-black/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-[#030303]/95 backdrop-blur-2xl lg:hidden"
             data-testid="mobile-menu"
           >
             {NAV_LINKS.map((link, i) => (
@@ -105,15 +110,15 @@ const Navbar = () => {
                 key={link.href}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
+                transition={{ delay: i * 0.06 }}
                 data-testid={`mobile-nav-link-${link.label.toLowerCase()}`}
                 onClick={() => handleNavClick(link.href)}
-                className="font-serif text-3xl text-white"
+                className="font-serif text-3xl text-[#FAFAFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               >
                 {link.label}
               </motion.button>
             ))}
-            <p className="mt-6 text-xs uppercase tracking-[0.2em] text-neutral-500">
+            <p className="mt-6 text-xs uppercase tracking-[0.2em] text-white/40">
               {PROFILE.email}
             </p>
           </motion.div>
