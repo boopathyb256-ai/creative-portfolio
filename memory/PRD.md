@@ -23,6 +23,18 @@ Note: User requested Next.js; platform stack is React (CRA) + FastAPI + MongoDB,
 - Google Fonts (Playfair Display, Outfit) wired via index.css + tailwind.config.js fontFamily.
 - Tested end-to-end via testing_agent_v3 — 100% pass rate, no bugs found (see `/app/test_reports/iteration_1.json`).
 
+### UI/UX Design Audit & Upgrade (Feb 2026, pass 2)
+- Hero: word-mask text reveal animation (TextReveal.jsx), asymmetric massive typography layout, magnetic CTA buttons, thin-line scroll indicator.
+- About: swapped to sticky left image w/ glass stat overlay + drop-cap bio text on right (magazine spread layout).
+- Skills/Services: added SpotlightCard.jsx (cursor-tracking radial glow on hover), refined spacing (py-40) and monochrome color tokens (#030303/#FAFAFA/white-opacity).
+- Projects: asymmetric editorial grid (full/40/60 repeating rows), ProjectCard.jsx with cursor-following "View Project" badge, grayscale-60%→color hover, underline-link category filters.
+- Footer: massive (15vw) magnetic "Let's Talk" heading.
+- Navbar: permanent glass background (never fully transparent), staggered link fade-in.
+- Added NoiseOverlay.jsx (subtle film-grain, site-wide, aria-hidden), MagneticButton.jsx (reusable magnetic hover wrapper).
+- Accessibility: focus-visible rings on all interactive elements, prefers-reduced-motion CSS fallback, aria-hidden on decorative elements.
+- SEO: canonical tag, robots meta, Open Graph + Twitter card tags, Person JSON-LD schema.
+- Re-tested end-to-end via testing_agent_v3 — 100% pass rate, zero regressions (see `/app/test_reports/iteration_2.json`).
+
 ## Prioritized Backlog
 ### P0 (blocking / core) — DONE
 - All 9 sections implemented and functional end-to-end.
